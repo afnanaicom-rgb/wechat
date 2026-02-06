@@ -11,9 +11,8 @@
         * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; font-family: 'Noto Sans Arabic', sans-serif; touch-action: manipulation }
         
         body { 
-            background: linear-gradient(135deg, #1a3a2e 0%, #0f2922 50%, #1a3a2e 100%);
-            background-size: 200% 200%;
-            animation: gradientShift 10s ease infinite;
+            background: url('https://images.unsplash.com/photo-1513694203232-719a280e022f?q=80&w=2069&auto=format&fit=crop') no-repeat center center fixed;
+            background-size: cover;
             color: #fff; 
             overflow: hidden; 
             height: 100vh;
@@ -21,127 +20,15 @@
             padding: 0;
         }
         
-        @keyframes gradientShift {
-            0% { background-position: 0% 50%; }
-            50% { background-position: 100% 50%; }
-            100% { background-position: 0% 50%; }
+        body::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.4);
+            z-index: -1;
         }
         
         .glass { background: rgba(255, 255, 255, 0.08); backdrop-filter: blur(20px); border: 1px solid rgba(255, 255, 255, 0.15) }
-        
-        /* منطقة المقاعد */
-        .seats-container {
-            position: relative;
-            width: 100%;
-            max-width: 500px;
-            margin: 0 auto;
-            padding: 20px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 30px;
-        }
-        
-        .seats-row {
-            display: flex;
-            justify-content: center;
-            gap: 15px;
-            width: 100%;
-        }
-        
-        .seat {
-            position: relative;
-            width: 70px;
-            height: 70px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            transition: transform 0.3s ease;
-        }
-        
-        .seat:hover {
-            transform: scale(1.1);
-        }
-        
-        .seat-circle {
-            width: 60px;
-            height: 60px;
-            border-radius: 50%;
-            background: rgba(34, 139, 34, 0.3);
-            border: 3px solid rgba(144, 238, 144, 0.6);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            box-shadow: 0 0 15px rgba(144, 238, 144, 0.3);
-            position: relative;
-        }
-        
-        .seat-icon {
-            font-size: 28px;
-            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3));
-        }
-        
-        .seat-number {
-            position: absolute;
-            bottom: -20px;
-            font-size: 14px;
-            font-weight: bold;
-            color: #fff;
-        }
-        
-        .seat.occupied .seat-circle {
-            background: rgba(147, 51, 234, 0.3);
-            border-color: rgba(147, 51, 234, 0.8);
-            box-shadow: 0 0 20px rgba(147, 51, 234, 0.5);
-        }
-        
-        .seat-avatar {
-            width: 50px;
-            height: 50px;
-            border-radius: 50%;
-            object-fit: cover;
-        }
-        
-        .seat.vip {
-            transform: scale(1.3);
-        }
-        
-        .seat.vip .seat-circle {
-            width: 80px;
-            height: 80px;
-            background: linear-gradient(135deg, rgba(255, 215, 0, 0.3), rgba(255, 165, 0, 0.3));
-            border: 4px solid rgba(255, 215, 0, 0.8);
-            box-shadow: 0 0 30px rgba(255, 215, 0, 0.6), 0 0 60px rgba(255, 215, 0, 0.3);
-            animation: vipPulse 2s ease-in-out infinite;
-        }
-        
-        @keyframes vipPulse {
-            0%, 100% { box-shadow: 0 0 30px rgba(255, 215, 0, 0.6), 0 0 60px rgba(255, 215, 0, 0.3); }
-            50% { box-shadow: 0 0 40px rgba(255, 215, 0, 0.8), 0 0 80px rgba(255, 215, 0, 0.5); }
-        }
-        
-        .vip-frame {
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            width: 120%;
-            height: 120%;
-            pointer-events: none;
-            z-index: 2;
-        }
-        
-        .seat-username {
-            position: absolute;
-            bottom: -35px;
-            font-size: 11px;
-            font-weight: bold;
-            color: #4ade80;
-            white-space: nowrap;
-            text-shadow: 0 2px 4px rgba(0,0,0,0.5);
-        }
         
         /* منطقة الدردشة */
         .chat-tabs {
@@ -149,7 +36,7 @@
             justify-content: center;
             gap: 10px;
             padding: 10px;
-            background: rgba(0, 0, 0, 0.3);
+            background: rgba(0, 0, 0, 0.5);
             border-radius: 20px;
             margin: 10px 20px;
         }
@@ -179,7 +66,6 @@
             flex-direction: column; 
             gap: 12px; 
             scroll-behavior: smooth;
-            max-height: 200px;
         }
         
         .chat-area::-webkit-scrollbar { width: 4px }
@@ -217,16 +103,15 @@
         }
         
         .side-icon {
-            width: 60px;
-            height: 60px;
+            width: 55px;
+            height: 55px;
             cursor: pointer;
             transition: transform 0.3s ease;
             filter: drop-shadow(0 4px 8px rgba(0,0,0,0.3));
+            object-fit: contain;
         }
         
-        .side-icon:hover {
-            transform: scale(1.1) rotate(5deg);
-        }
+        .side-icon:hover { transform: scale(1.1); }
         
         /* Header */
         .room-header {
@@ -256,25 +141,31 @@
             gap: 8px;
         }
         
-        .trophy-badge {
-            background: linear-gradient(135deg, rgba(255, 215, 0, 0.3), rgba(255, 165, 0, 0.3));
-            padding: 8px 15px;
-            border-radius: 20px;
-            font-size: 18px;
-            font-weight: bold;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            border: 2px solid rgba(255, 215, 0, 0.5);
+        .trophy-img {
+            width: 45px;
+            height: 45px;
+            cursor: pointer;
+            transition: transform 0.3s ease;
         }
         
+        .trophy-img:hover { transform: scale(1.1); }
+        
         /* Footer Input */
+        .footer-controls {
+            padding: 15px 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: rgba(0, 0, 0, 0.4);
+            backdrop-filter: blur(10px);
+        }
+        
         .input-box { 
             flex: 1; 
-            background: rgba(255,255,255,0.08); 
-            border: 1px solid rgba(255,255,255,0.15); 
+            background: rgba(255,255,255,0.1); 
+            border: 1px solid rgba(255,255,255,0.2); 
             border-radius: 25px; 
-            height: 46px; 
+            height: 48px; 
             padding: 0 15px; 
             display: flex; 
             align-items: center 
@@ -286,33 +177,24 @@
             color: #fff; 
             width: 100%; 
             font-size: 14px; 
-            font-family: 'Noto Sans Arabic', sans-serif;
             outline: none;
         }
         
-        .main-input::placeholder { color: rgba(255,255,255,0.4) }
-        
-        .btn-action { 
-            width: 44px; 
-            height: 44px; 
-            border-radius: 50%; 
-            border: none; 
-            display: flex; 
-            align-items: center; 
-            justify-content: center; 
-            cursor: pointer; 
-            color: white; 
-            transition: 0.2s; 
-            font-size: 18px 
+        .control-icon {
+            width: 40px;
+            height: 40px;
+            cursor: pointer;
+            transition: transform 0.2s;
+            object-fit: contain;
         }
         
-        .btn-action:active { transform: scale(0.9) }
+        .control-icon:active { transform: scale(0.9); }
         
-        /* Bottom Sheet */
+        /* Bottom Sheets */
         .sheet-overlay { 
             position: fixed; 
             inset: 0; 
-            background: rgba(0,0,0,0.5); 
+            background: rgba(0,0,0,0.6); 
             backdrop-filter: blur(5px); 
             z-index: 2000; 
             display: flex; 
@@ -326,7 +208,7 @@
         .sheet-overlay.show { opacity: 1; pointer-events: auto }
         
         .bottom-sheet { 
-            background: rgba(20, 20, 25, 0.95); 
+            background: rgba(20, 20, 25, 0.98); 
             backdrop-filter: blur(40px); 
             width: 100%; 
             border-radius: 30px 30px 0 0; 
@@ -334,11 +216,54 @@
             transform: translateY(100%); 
             transition: 0.4s cubic-bezier(0.1, 0.9, 0.2, 1); 
             padding: 25px; 
-            max-height: 80vh; 
+            max-height: 75vh; 
             overflow-y: auto 
         }
         
         .sheet-overlay.show .bottom-sheet { transform: translateY(0) }
+        
+        /* Leaderboard Styles */
+        .leaderboard-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 12px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            margin-bottom: 10px;
+        }
+        
+        .rank-badge {
+            width: 25px;
+            height: 25px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            font-weight: bold;
+            font-size: 12px;
+        }
+        
+        .rank-1 { background: #ffd700; color: #000 }
+        .rank-2 { background: #c0c0c0; color: #000 }
+        .rank-3 { background: #cd7f32; color: #000 }
+        
+        /* Emoji Grid */
+        .emoji-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            padding: 10px;
+        }
+        
+        .emoji-item {
+            font-size: 40px;
+            text-align: center;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+        
+        .emoji-item:hover { transform: scale(1.2); }
         
         .hidden { display: none !important }
     </style>
@@ -350,141 +275,125 @@
     <div class="user-info">
         <div class="user-id-badge">
             <span id="currentUserId">ID: --------</span>
-            <span>📦</span>
+            <img src="assets/icon-settings-grid.png" class="w-5 h-5 cursor-pointer" onclick="toggleSheet('settingsSheet', true)">
         </div>
     </div>
-    <div class="trophy-badge">
-        <span id="userScore">0</span>
-        <span>🏆</span>
+    <div class="flex items-center gap-3">
+        <span id="userScore" class="text-xl font-bold text-amber-400">0</span>
+        <img src="assets/icon-trophy-gold.png" class="trophy-img" onclick="toggleSheet('leaderboardSheet', true)">
     </div>
 </div>
 
 <!-- الأيقونات الجانبية -->
 <div class="side-icons">
-    <img src="assets/icon-gift-crystal.png" class="side-icon" alt="هدية" onclick="alert('ميزة الهدايا قريباً')">
+    <img src="assets/icon-gift-crystal.png" class="side-icon" alt="هدية" onclick="toggleSheet('giftSheet', true)">
     <img src="assets/icon-dj-music.png" class="side-icon" alt="موسيقى" onclick="alert('ميزة الموسيقى قريباً')">
     <img src="assets/icon-game.png" class="side-icon" alt="ألعاب" onclick="alert('ميزة الألعاب قريباً')">
 </div>
 
 <div class="h-screen flex flex-col max-w-lg mx-auto">
     
-    <!-- منطقة المقاعد -->
-    <div class="seats-container">
-        <!-- الصف الأول -->
-        <div class="seats-row">
-            <div class="seat" data-seat="5">
-                <div class="seat-circle">
-                    <span class="seat-icon">🛋️</span>
-                </div>
-                <span class="seat-number">5</span>
-            </div>
-            <div class="seat" data-seat="4">
-                <div class="seat-circle">
-                    <span class="seat-icon">🛋️</span>
-                </div>
-                <span class="seat-number">4</span>
-            </div>
-            <div class="seat" data-seat="3">
-                <div class="seat-circle">
-                    <span class="seat-icon">🛋️</span>
-                </div>
-                <span class="seat-number">3</span>
-            </div>
-            <div class="seat" data-seat="2">
-                <div class="seat-circle">
-                    <span class="seat-icon">🛋️</span>
-                </div>
-                <span class="seat-number">2</span>
-            </div>
-            <div class="seat" data-seat="1">
-                <div class="seat-circle">
-                    <span class="seat-icon">🛋️</span>
-                </div>
-                <span class="seat-number">1</span>
-            </div>
+    <!-- منطقة الدردشة (تأخذ المساحة الأكبر الآن) -->
+    <div class="flex-1 flex flex-col mt-4">
+        <div class="chat-tabs">
+            <div class="chat-tab active" onclick="switchTab('all')">الجميع</div>
+            <div class="chat-tab" onclick="switchTab('messages')">الرسائل</div>
+            <div class="chat-tab" onclick="switchTab('gifts')">هدية</div>
+            <div class="chat-tab" onclick="switchTab('notifications')">إشعار</div>
         </div>
         
-        <!-- الصف الثاني -->
-        <div class="seats-row">
-            <div class="seat" data-seat="10">
-                <div class="seat-circle">
-                    <span class="seat-icon">🛋️</span>
-                </div>
-                <span class="seat-number">10</span>
-            </div>
-            <div class="seat" data-seat="9">
-                <div class="seat-circle">
-                    <span class="seat-icon">🛋️</span>
-                </div>
-                <span class="seat-number">9</span>
-            </div>
-            <div class="seat vip" data-seat="8">
-                <div class="seat-circle">
-                    <span class="seat-icon">🛋️</span>
-                </div>
-                <span class="seat-number">8</span>
-            </div>
-            <div class="seat" data-seat="7">
-                <div class="seat-circle">
-                    <span class="seat-icon">🛋️</span>
-                </div>
-                <span class="seat-number">7</span>
-            </div>
-            <div class="seat" data-seat="6">
-                <div class="seat-circle">
-                    <span class="seat-icon">🛋️</span>
-                </div>
-                <span class="seat-number">6</span>
-            </div>
-        </div>
+        <div id="chatArea" class="chat-area"></div>
     </div>
-    
-    <!-- التبويبات -->
-    <div class="chat-tabs">
-        <div class="chat-tab active" onclick="switchTab('all')">الجميع</div>
-        <div class="chat-tab" onclick="switchTab('messages')">الرسائل</div>
-        <div class="chat-tab" onclick="switchTab('gifts')">هدية</div>
-        <div class="chat-tab" onclick="switchTab('notifications')">إشعار</div>
-    </div>
-    
-    <!-- منطقة الدردشة -->
-    <div id="chatArea" class="chat-area"></div>
     
     <!-- Footer -->
-    <footer class="glass px-4 py-3 flex items-center gap-3">
+    <footer class="footer-controls">
+        <img src="assets/icon-gift-crystal.png" class="control-icon" onclick="toggleSheet('giftSheet', true)">
+        <img src="assets/icon-settings-grid.png" class="control-icon" onclick="toggleSheet('settingsSheet', true)">
+        
         <div class="input-box">
             <input type="text" id="chatInput" class="main-input" placeholder="اكتب شيئاً..." autocomplete="off">
         </div>
-        <button id="shareBtn" class="btn-action" style="background: linear-gradient(135deg, #3b82f6, #8b5cf6);" onclick="shareRoom()">
-            <i data-lucide="share-2" class="w-5 h-5"></i>
-        </button>
-        <button id="sendBtn" class="btn-action bg-violet-600" onclick="sendMsg()">
-            <i data-lucide="send" class="w-5 h-5"></i>
-        </button>
+        
+        <img src="assets/icon-emoji-smile.png" class="control-icon" onclick="toggleSheet('emojiSheet', true)">
+        <img src="assets/icon-chat-bubble.png" class="control-icon" onclick="sendMsg()">
     </footer>
 </div>
 
-<!-- Share Sheet -->
-<div class="sheet-overlay" id="shareSheet">
-    <div class="flex-1" onclick="toggleSheet('shareSheet', false)"></div>
+<!-- Leaderboard Sheet (أعلى 20) -->
+<div class="sheet-overlay" id="leaderboardSheet">
+    <div class="flex-1" onclick="toggleSheet('leaderboardSheet', false)"></div>
     <div class="bottom-sheet">
-        <h3 class="text-xl font-bold mb-4 text-center">مشاركة الغرفة</h3>
-        <div class="bg-gray-800 p-4 rounded-2xl mb-4">
-            <p class="text-sm text-gray-400 mb-2">رابط الغرفة:</p>
-            <div class="flex items-center gap-2">
-                <input type="text" id="roomLink" class="flex-1 bg-gray-700 text-white px-4 py-2 rounded-lg text-sm" readonly>
-                <button onclick="copyRoomLink()" class="bg-green-600 px-4 py-2 rounded-lg text-sm font-bold">نسخ</button>
+        <h3 class="text-xl font-bold mb-6 text-center flex items-center justify-center gap-2">
+            <img src="assets/icon-trophy-gold.png" class="w-8 h-8">
+            متصدري الهدايا (أعلى 20)
+        </h3>
+        <div id="leaderboardList" class="space-y-2">
+            <!-- سيتم ملؤه برمجياً -->
+            <div class="text-center text-gray-400 py-10">جاري تحميل المتصدرين...</div>
+        </div>
+    </div>
+</div>
+
+<!-- Settings Sheet (أيقونة المربعات) -->
+<div class="sheet-overlay" id="settingsSheet">
+    <div class="flex-1" onclick="toggleSheet('settingsSheet', false)"></div>
+    <div class="bottom-sheet">
+        <h3 class="text-xl font-bold mb-6 text-center">إعدادات الغرفة</h3>
+        <div class="space-y-4">
+            <div class="bg-white/5 p-4 rounded-2xl">
+                <label class="text-sm text-gray-400 block mb-2">اسم الغرفة</label>
+                <input type="text" id="roomNameInput" class="w-full bg-white/10 border border-white/20 rounded-xl px-4 py-3 text-white outline-none focus:border-amber-500">
+            </div>
+            <div class="bg-white/5 p-4 rounded-2xl">
+                <label class="text-sm text-gray-400 block mb-2">رابط صورة الغرفة</label>
+                <input type="text" id="roomImageInput" class="w-full bg-white/10 border border-white/20 rounded-xl px-4 py-3 text-white outline-none focus:border-amber-500">
+            </div>
+            <button onclick="updateRoomSettings()" class="w-full bg-amber-500 hover:bg-amber-600 text-black font-bold py-4 rounded-2xl transition-colors">حفظ التغييرات</button>
+            
+            <div class="grid grid-cols-2 gap-3 mt-4">
+                <div class="bg-white/5 p-4 rounded-2xl text-center cursor-pointer" onclick="shareRoom()">
+                    <i data-lucide="share-2" class="w-6 h-6 mx-auto mb-2 text-blue-400"></i>
+                    <span class="text-xs">مشاركة</span>
+                </div>
+                <div class="bg-white/5 p-4 rounded-2xl text-center cursor-pointer" onclick="leaveRoom()">
+                    <i data-lucide="log-out" class="w-6 h-6 mx-auto mb-2 text-red-400"></i>
+                    <span class="text-xs">خروج</span>
+                </div>
             </div>
         </div>
-        <p class="text-xs text-gray-400 text-center">شارك هذا الرابط مع أصدقائك للانضمام إلى الغرفة</p>
+    </div>
+</div>
+
+<!-- Emoji Sheet -->
+<div class="sheet-overlay" id="emojiSheet">
+    <div class="flex-1" onclick="toggleSheet('emojiSheet', false)"></div>
+    <div class="bottom-sheet">
+        <h3 class="text-xl font-bold mb-6 text-center">إيموجي متحرك</h3>
+        <div class="emoji-grid">
+            <div class="emoji-item" onclick="sendEmoji('🔥')">🔥</div>
+            <div class="emoji-item" onclick="sendEmoji('❤️')">❤️</div>
+            <div class="emoji-item" onclick="sendEmoji('⭐')">⭐</div>
+            <div class="emoji-item" onclick="sendEmoji('🎉')">🎉</div>
+        </div>
+    </div>
+</div>
+
+<!-- Gift Sheet -->
+<div class="sheet-overlay" id="giftSheet">
+    <div class="flex-1" onclick="toggleSheet('giftSheet', false)"></div>
+    <div class="bottom-sheet">
+        <h3 class="text-xl font-bold mb-6 text-center">إرسال هدية</h3>
+        <div id="giftsGrid" class="grid grid-cols-3 gap-4">
+            <!-- سيتم ملؤه من Firebase -->
+        </div>
     </div>
 </div>
 
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
 import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
-import { getFirestore, doc, getDoc, collection, query, where, getDocs } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
-import { getDatabase, ref, onValue, set, push, remove } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-database.js";
+import { getFirestore, doc, getDoc, updateDoc, collection, query, orderBy, limit, onSnapshot } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+import { getDatabase, ref, onValue, push, set } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-database.js";
 
 const firebaseConfig = {
     apiKey: "AIzaSyBnmqWRY6lV54meFvO89QeXwtd28w81FcY",
@@ -505,76 +414,93 @@ let currentUser = null;
 let currentUserData = null;
 let roomId = null;
 
-// التحقق من تسجيل الدخول
 onAuthStateChanged(auth, async (user) => {
-    if (!user) {
-        window.location.href = 'login.html';
-        return;
-    }
-    
+    if (!user) { window.location.href = 'login.html'; return; }
     currentUser = user;
     
-    // جلب بيانات المستخدم
     const userDoc = await getDoc(doc(db, 'users', user.uid));
     if (userDoc.exists()) {
         currentUserData = userDoc.data();
         document.getElementById('currentUserId').textContent = `ID: ${currentUserData.userId || '--------'}`;
+        document.getElementById('userScore').textContent = currentUserData.balance || 0;
     }
     
-    // جلب معرف الغرفة من الرابط
     const urlParams = new URLSearchParams(window.location.search);
     roomId = urlParams.get('id');
+    if (!roomId) { window.location.href = 'afnan_ai_white.html'; return; }
     
-    if (!roomId) {
-        alert('معرف الغرفة غير موجود');
-        window.location.href = 'afnan_ai_white.html';
-        return;
-    }
-    
-    // الاستماع للرسائل
+    loadRoomData();
     listenToMessages();
+    loadLeaderboard();
 });
+
+function loadRoomData() {
+    onSnapshot(doc(db, 'rooms', roomId), (doc) => {
+        if (doc.exists()) {
+            const data = doc.data();
+            document.getElementById('roomNameInput').value = data.name || '';
+            document.getElementById('roomImageInput').value = data.image || '';
+            if (data.image) {
+                document.body.style.backgroundImage = `url('${data.image}')`;
+            }
+        }
+    });
+}
 
 function listenToMessages() {
     const messagesRef = ref(rtdb, `roomMessages/${roomId}`);
     onValue(messagesRef, (snapshot) => {
         const chatArea = document.getElementById('chatArea');
         chatArea.innerHTML = '';
-        
         if (snapshot.exists()) {
             const messages = [];
-            snapshot.forEach((child) => {
-                messages.push({ id: child.key, ...child.val() });
+            snapshot.forEach((child) => { messages.push({ id: child.key, ...child.val() }); });
+            messages.sort((a, b) => a.timestamp - b.timestamp).forEach(msg => {
+                const msgDiv = document.createElement('div');
+                msgDiv.className = 'msg-bubble';
+                msgDiv.innerHTML = `
+                    <img src="${msg.photoURL || 'https://via.placeholder.com/40'}" class="msg-avatar">
+                    <div>
+                        <div class="msg-user">${msg.displayName}</div>
+                        <div class="msg-text">${msg.text}</div>
+                    </div>
+                `;
+                chatArea.appendChild(msgDiv);
             });
-            
-            messages.sort((a, b) => a.timestamp - b.timestamp);
-            
-            messages.forEach(msg => {
-                if (msg.type === 'text') {
-                    const msgDiv = document.createElement('div');
-                    msgDiv.className = 'msg-bubble';
-                    msgDiv.innerHTML = `
-                        <img src="${msg.photoURL || 'https://via.placeholder.com/40'}" class="msg-avatar">
-                        <div>
-                            <div class="msg-user">${msg.displayName}</div>
-                            <div class="msg-text">${msg.text}</div>
-                        </div>
-                    `;
-                    chatArea.appendChild(msgDiv);
-                }
-            });
-            
             chatArea.scrollTop = chatArea.scrollHeight;
         }
+    });
+}
+
+function loadLeaderboard() {
+    const q = query(collection(db, 'users'), orderBy('totalGiftsSent', 'desc'), limit(20));
+    onSnapshot(q, (snapshot) => {
+        const list = document.getElementById('leaderboardList');
+        list.innerHTML = '';
+        let rank = 1;
+        snapshot.forEach((doc) => {
+            const user = doc.data();
+            const item = document.createElement('div');
+            item.className = 'leaderboard-item';
+            item.innerHTML = `
+                <div class="rank-badge rank-${rank <= 3 ? rank : 'other'}">${rank}</div>
+                <img src="${user.photoURL || 'https://via.placeholder.com/40'}" class="w-10 h-10 rounded-full">
+                <div class="flex-1">
+                    <div class="font-bold text-sm">${user.displayName}</div>
+                    <div class="text-xs text-gray-400">ID: ${user.userId}</div>
+                </div>
+                <div class="text-amber-400 font-bold">${user.totalGiftsSent || 0} 💎</div>
+            `;
+            list.appendChild(item);
+            rank++;
+        });
     });
 }
 
 window.sendMsg = async () => {
     const input = document.getElementById('chatInput');
     const text = input.value.trim();
-    
-    if (!text || !currentUser || !currentUserData) return;
-    
+    if (!text || !currentUser) return;
     await push(ref(rtdb, `roomMessages/${roomId}`), {
         senderId: currentUser.uid,
         displayName: currentUserData.displayName,
@@ -583,40 +509,40 @@ window.sendMsg = async () => {
         timestamp: Date.now(),
         type: 'text'
     });
-    
     input.value = '';
 };
 
-window.switchTab = (tab) => {
-    document.querySelectorAll('.chat-tab').forEach(t => t.classList.remove('active'));
-    event.target.classList.add('active');
+window.sendEmoji = async (emoji) => {
+    if (!currentUser) return;
+    await push(ref(rtdb, `roomMessages/${roomId}`), {
+        senderId: currentUser.uid,
+        displayName: currentUserData.displayName,
+        photoURL: currentUserData.photoURL,
+        text: emoji,
+        timestamp: Date.now(),
+        type: 'emoji'
+    });
+    toggleSheet('emojiSheet', false);
 };
 
-window.shareRoom = () => {
-    const roomLink = `${window.location.origin}/index.html?roomId=${roomId}`;
-    document.getElementById('roomLink').value = roomLink;
-    toggleSheet('shareSheet', true);
-};
-
-window.copyRoomLink = () => {
-    const linkInput = document.getElementById('roomLink');
-    linkInput.select();
-    document.execCommand('copy');
-    alert('تم نسخ الرابط!');
+window.updateRoomSettings = async () => {
+    const name = document.getElementById('roomNameInput').value.trim();
+    const image = document.getElementById('roomImageInput').value.trim();
+    if (!name) return alert('يرجى إدخال اسم الغرفة');
+    await updateDoc(doc(db, 'rooms', roomId), { name, image });
+    alert('تم تحديث الإعدادات بنجاح');
+    toggleSheet('settingsSheet', false);
 };
 
 window.toggleSheet = (id, show) => {
     const sheet = document.getElementById(id);
-    if (show) {
-        sheet.classList.add('show');
-    } else {
-        sheet.classList.remove('show');
-    }
+    if (show) sheet.classList.add('show');
+    else sheet.classList.remove('show');
 };
 
-document.getElementById('chatInput').addEventListener('keypress', (e) => {
-    if (e.key === 'Enter') sendMsg();
-});
+window.leaveRoom = () => { window.location.href = 'afnan_ai_white.html'; };
+
+document.getElementById('chatInput').addEventListener('keypress', (e) => { if (e.key === 'Enter') sendMsg(); });
 
 lucide.createIcons();
 </script>
