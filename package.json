@@ -1,0 +1,19 @@
+{
+  "name": "we-c",
+  "version": "2.0.0",
+  "description": "تطبيق الغرف الصوتية مع Firebase",
+  "main": "index.html",
+  "scripts": {
+    "start": "python3 -m http.server 8000",
+    "serve": "npx serve .",
+    "deploy": "firebase deploy"
+  },
+  "keywords": [
+    "firebase",
+    "chat",
+    "rooms",
+    "arabic"
+  ],
+  "author": "Afnan AI",
+  "license": "MIT"
+}
